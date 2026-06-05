@@ -608,19 +608,31 @@
         .sort((a, b) => b.value - a.value);
     }
 
-    function confidenceFor(report) {
+    function compositionStatusFor(report) {
       const ranked = rankedValues(report);
       const main = ranked[0].value;
       const second = ranked[1].value;
       const gap = main - second;
 
       if (main < 0.4 || gap < 0.15) {
-        return { label: "建议复核", className: "review", reason: "主要成分与次要成分接近或主成分不够突出" };
+        return {
+          label: "混合成分明显",
+          className: "review",
+          reason: "多个成分相对贡献接近,不适合只按单一主成分理解"
+        };
       }
       if (main >= 0.6) {
-        return { label: "高可信", className: "high", reason: "主成分相对贡献较高且区分明显" };
+        return {
+          label: "主成分明确",
+          className: "high",
+          reason: "主成分相对贡献较高,与其他成分区分明显"
+        };
       }
-      return { label: "中等可信", className: "medium", reason: "主成分较明确,但仍建议结合医生报告" };
+      return {
+        label: "为主伴少量混合",
+        className: "medium",
+        reason: "主成分占主要位置,同时存在一定次要成分"
+      };
     }
 
     function mixTypeFor(ranked) {
@@ -660,17 +672,17 @@
       const ranked = rankedValues(report);
       const main = ranked[0];
       const second = ranked[1];
-      const confidence = confidenceFor(report);
+      const compositionStatus = compositionStatusFor(report);
       const mixType = mixTypeFor(ranked);
 
       document.getElementById("sampleInput").value = id;
       document.getElementById("reportMeta").innerHTML = `报告编号: <strong>${id}</strong><br>检测时间: 演示数据`;
-      document.getElementById("confidenceBadge").textContent = confidence.label;
-      document.getElementById("confidenceBadge").className = `confidence ${confidence.className}`;
+      document.getElementById("confidenceBadge").textContent = compositionStatus.label;
+      document.getElementById("confidenceBadge").className = `confidence ${compositionStatus.className}`;
       document.getElementById("mainTitle").textContent = `${main.name}为主`;
       document.getElementById("resultSub").textContent = `您的样品疑似以${main.name}成分为主。该判断基于五成分相对贡献,不等同于正式医学结论。`;
       document.getElementById("mixType").textContent = mixType;
-      document.getElementById("scienceSummary").textContent = `${SCIENCE[main.key].title}: ${SCIENCE[main.key].text} 本样品次要参考成分为${second.name}。${confidence.reason}。`;
+      document.getElementById("scienceSummary").textContent = `${SCIENCE[main.key].title}: ${SCIENCE[main.key].text} 本样品次要参考成分为${second.name}。${compositionStatus.reason}。`;
 
       const bar = document.getElementById("compositionBar");
       bar.innerHTML = "";
