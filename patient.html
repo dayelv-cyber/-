@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>尿结石成分检测参考报告</title>
+  <style>
+    :root {
+      --bg: #eef7f6;
+      --panel: #ffffff;
+      --ink: #20303a;
+      --muted: #667986;
+      --line: #d8e7e4;
+      --blue: #5b9df9;
+      --green: #55c2a2;
+      --soft-green: #e8f8f2;
+      --soft-blue: #eaf3ff;
+      --soft-yellow: #fff8dd;
+      --soft-gray: #f3f7f7;
+      --warn: #c58214;
+      --radius: 18px;
+      --shadow: 0 16px 45px rgba(40, 95, 103, 0.13);
+      --CAOX: #65b76a;
+      --DCY: #8b78d6;
+      --URIC: #4f92dd;
+      --APA: #f4b857;
+      --DCP: #ee7f73;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #f8fcfb 0%, var(--bg) 42%, #f5faf9 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    summary {
+      font: inherit;
+    }
+
+    .app {
+      width: min(100%, 460px);
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 18px 16px 34px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(63, 145, 197, 0.28);
+    }
+
+    .mark svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .pill {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      color: #2c6170;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 20px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(242, 251, 247, 0.96));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 850;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .search {
+      display: flex;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .search input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 15px;
+      padding: 13px 14px;
+      color: var(--ink);
+      outline: none;
+      font-size: 16px;
+    }
+
+    .search input:focus {
+      border-color: #88c9d5;
+      box-shadow: 0 0 0 4px rgba(101, 190, 200, 0.18);
+    }
+
+    .primary {
+      border: 0;
+      border-radius: 15px;
+      padding: 0 18px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(79, 146, 221, 0.2);
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .chip {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      color: #345b65;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .notice,
+    .empty {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .notice {
+      background: var(--soft-blue);
+      color: #315d89;
+      border: 1px solid #d7e9ff;
+    }
+
+    .empty {
+      display: none;
+      background: var(--soft-yellow);
+      color: #79550f;
+      border: 1px solid #ffe7a2;
+    }
+
+    .section {
+      margin-top: 16px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid rgba(223, 235, 232, 0.86);
+      box-shadow: 0 12px 34px rgba(36, 93, 100, 0.08);
+      padding: 18px;
+    }
+
+    .report {
+      display: none;
+    }
+
+    .report-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .report-id {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .confidence {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .confidence.high {
+      color: #207459;
+      background: var(--soft-green);
+      border: 1px solid #cdeee2;
+    }
+
+    .confidence.medium {
+      color: #7a5b0e;
+      background: var(--soft-yellow);
+      border: 1px solid #f4df95;
+    }
+
+    .confidence.review {
+      color: #54656b;
+      background: var(--soft-gray);
+      border: 1px solid #dde8e7;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .result-title {
+      margin: 5px 0 6px;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .result-sub {
+      margin: 0;
+      color: #42616d;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .composition {
+      margin-top: 17px;
+    }
+
+    .composition-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .bar {
+      display: flex;
+      height: 24px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf3f4;
+      border: 1px solid #dceaea;
+    }
+
+    .segment {
+      min-width: 0;
+      transition: width 0.25s ease;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: #435e68;
+      font-size: 13px;
+    }
+
+    .dot {
+      flex: 0 0 auto;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .advice {
+      margin-top: 14px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .info-line {
+      border-radius: 14px;
+      background: #f6fbfa;
+      border: 1px solid #e1eeee;
+      padding: 11px 12px;
+      color: #49646d;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    details {
+      margin-top: 14px;
+      border-radius: 14px;
+      background: #f8fbfb;
+      border: 1px solid #e1eeee;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 12px 13px;
+      color: #315d66;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .detail-table {
+      padding: 0 13px 13px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid #e8f0f0;
+      color: #506872;
+      font-size: 13px;
+    }
+
+    .science h3,
+    .special h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .science-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .science-item {
+      border-radius: 15px;
+      background: #f8fbfb;
+      border: 1px solid #e1eeee;
+      padding: 13px;
+    }
+
+    .science-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #284e58;
+    }
+
+    .science-item p {
+      margin: 0;
+      color: #667986;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      color: #778890;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .special {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid #f1dcaa;
+      background: #fffaf0;
+      color: #6f5110;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: #7a8b92;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 360px) {
+      .app {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .chips {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 {
+        font-size: 22px;
+      }
+
+      .result-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 14.5c-1.5 0-2.8-1.2-2.8-2.8S5.5 9 7 9h3V6.8c0-1.5 1.2-2.8 2.8-2.8s2.8 1.2 2.8 2.8V9H17c1.5 0 2.8 1.2 2.8 2.8s-1.2 2.8-2.8 2.8h-1.5v2.7c0 1.5-1.2 2.8-2.8 2.8S10 18.8 10 17.2v-2.7H7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 9h5.5M10 14.5h5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>结石成分报告</h1>
+          <p>患者端移动展示原型</p>
+        </div>
+      </div>
+      <span class="pill">脱敏编号</span>
+    </header>
+
+    <section class="hero">
+      <h2>查看您的成分检测参考</h2>
+      <p>输入样品编号后,页面会展示疑似主成分、五成分相对贡献与健康科普。本页不进行算法计算,仅展示医生端已生成的结果。</p>
+      <div class="search">
+        <input id="sampleInput" value="S52" autocomplete="off" inputmode="text" aria-label="样品编号" placeholder="如 S48 / S52 / S34" />
+        <button class="primary" id="searchBtn" type="button">查询</button>
+      </div>
+      <div class="chips" id="quickButtons"></div>
+      <div class="notice">演示数据仅含脱敏编号与成分相对贡献,不包含姓名、住院号、手机号等身份信息。</div>
+      <div class="empty" id="emptyBox"></div>
+    </section>
+
+    <section class="section card report" id="reportCard" aria-live="polite">
+      <div class="report-head">
+        <div class="report-id" id="reportMeta"></div>
+        <div class="confidence" id="confidenceBadge"></div>
+      </div>
+      <p class="lead">检测参考结果</p>
+      <h2 class="result-title" id="mainTitle"></h2>
+      <p class="result-sub" id="resultSub"></p>
+
+      <div class="composition">
+        <div class="composition-label">
+          <span>五成分相对贡献</span>
+          <strong id="mixType"></strong>
+        </div>
+        <div class="bar" id="compositionBar"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="advice">
+        <div class="info-line" id="scienceSummary"></div>
+        <div class="info-line">建议结合医生报告、化学成分检测结果和复查安排综合判断。请勿根据本页自行用药或自行调整健康管理方式。</div>
+      </div>
+
+      <details>
+        <summary>查看详细数据</summary>
+        <div class="detail-table" id="detailTable"></div>
+      </details>
+
+      <p class="disclaimer">本结果仅供科研展示与健康科普参考,不作为临床诊断或治疗依据。实际诊疗须由专业医师结合化学定量分析及临床情况综合判断。</p>
+    </section>
+
+    <section class="section card special" id="specialCard">
+      <h3>需进一步专业分析</h3>
+      <p class="result-sub">该样品属于当前演示系统中的特殊样品,不展示误导性主成分。请结合医院化学成分检测结果,由专业人员进一步判断。</p>
+      <p class="disclaimer">本页仅用于科研展示与健康科普,不作为临床诊断或治疗依据。</p>
+    </section>
+
+    <section class="section card science" id="scienceCard">
+      <h3>健康科普参考</h3>
+      <div class="science-grid" id="scienceGrid"></div>
+      <p class="disclaimer">以下科普为保守通用说明,正式使用前需由医学背景老师核对。</p>
+    </section>
+
+    <footer class="footer">
+      医生端负责光谱上传、算法分析与报告生成。患者端仅展示脱敏结果。
+    </footer>
+  </main>
+
+  <script>
+    const COMPONENTS = [
+      { key: "CAOX", name: "草酸钙", color: "#65b76a" },
+      { key: "DCY", name: "胱氨酸", color: "#8b78d6" },
+      { key: "URIC", name: "尿酸", color: "#4f92dd" },
+      { key: "APA", name: "磷灰石", color: "#f4b857" },
+      { key: "DCP", name: "磷酸氢钙", color: "#ee7f73" }
+    ];
+
+    // 数据来自最终审核版 混合物分解概率结果.csv。患者端、医生端和报告应保持同源一致。
+    const REPORTS = {
+      S31: { CAOX: 0.568559, DCY: 0.097730, URIC: 0.063395, APA: 0.163877, DCP: 0.106439 },
+      S32: { CAOX: 0.247595, DCY: 0.105640, URIC: 0.052154, APA: 0.534770, DCP: 0.059840 },
+      S34: { CAOX: 0.414494, DCY: 0.037025, URIC: 0.103268, APA: 0.422661, DCP: 0.022552 },
+      S35: { CAOX: 0.532007, DCY: 0.024652, URIC: 0.244693, APA: 0.090840, DCP: 0.107807 },
+      S36: { CAOX: 0.333147, DCY: 0.030480, URIC: 0.260352, APA: 0.000000, DCP: 0.376022 },
+      S37: { CAOX: 0.379640, DCY: 0.021133, URIC: 0.146658, APA: 0.229813, DCP: 0.222757 },
+      S38: { CAOX: 0.380287, DCY: 0.002970, URIC: 0.180847, APA: 0.209746, DCP: 0.226149 },
+      S39: { CAOX: 0.252056, DCY: 0.048797, URIC: 0.578537, APA: 0.114213, DCP: 0.006397 },
+      S41: { CAOX: 0.541303, DCY: 0.005929, URIC: 0.238725, APA: 0.119649, DCP: 0.094394 },
+      S45: { CAOX: 0.466746, DCY: 0.025891, URIC: 0.209471, APA: 0.177255, DCP: 0.120637 },
+      S48: { CAOX: 0.096061, DCY: 0.085054, URIC: 0.195682, APA: 0.145063, DCP: 0.478141 },
+      S49: { CAOX: 0.091632, DCY: 0.051461, URIC: 0.720868, APA: 0.136039, DCP: 0.000000 },
+      S50: { CAOX: 0.328893, DCY: 0.012946, URIC: 0.429870, APA: 0.228291, DCP: 0.000000 },
+      S52: { CAOX: 0.087459, DCY: 0.007217, URIC: 0.902891, APA: 0.002432, DCP: 0.000000 },
+      S54: { CAOX: 0.445222, DCY: 0.082322, URIC: 0.016575, APA: 0.431457, DCP: 0.024424 },
+      S55: { CAOX: 0.497626, DCY: 0.060113, URIC: 0.000000, APA: 0.359159, DCP: 0.083101 },
+      S57: { CAOX: 0.096945, DCY: 0.059205, URIC: 0.703893, APA: 0.139957, DCP: 0.000000 },
+      S58: { CAOX: 0.318876, DCY: 0.021851, URIC: 0.093727, APA: 0.385288, DCP: 0.180258 },
+      S62: { CAOX: 0.082476, DCY: 0.053539, URIC: 0.758257, APA: 0.105728, DCP: 0.000000 },
+      S64: { CAOX: 0.072273, DCY: 0.037381, URIC: 0.847257, APA: 0.043089, DCP: 0.000000 },
+      S70: { CAOX: 0.075002, DCY: 0.054816, URIC: 0.749338, APA: 0.120844, DCP: 0.000000 }
+    };
+
+    const SPECIAL_SAMPLES = new Set(["S42", "S69"]);
+
+    const SCIENCE = {
+      CAOX: {
+        title: "草酸钙",
+        text: "草酸钙是泌尿系结石中常见的成分之一。日常管理通常强调足量饮水、规律复查,饮食调整需结合医生建议。"
+      },
+      DCY: {
+        title: "胱氨酸",
+        text: "胱氨酸相关结石相对少见,常与个体代谢特点有关。若报告提示该类成分,建议由专业医生进一步评估。"
+      },
+      URIC: {
+        title: "尿酸",
+        text: "尿酸成分与尿液酸碱度、代谢状态和饮食习惯等因素可能相关。请结合医院检测结果和医生建议进行管理。"
+      },
+      APA: {
+        title: "磷灰石",
+        text: "磷灰石属于含磷酸盐类成分,可能与尿液环境、感染或代谢因素有关。具体意义需结合临床资料判断。"
+      },
+      DCP: {
+        title: "磷酸氢钙",
+        text: "磷酸氢钙属于钙磷相关成分。若相对贡献较高,建议结合化学定量分析和医生复查意见综合判断。"
+      }
+    };
+
+    function normalizeId(raw) {
+      return String(raw || "").trim().toUpperCase();
+    }
+
+    function rankedValues(report) {
+      return COMPONENTS
+        .map((component) => ({
+          ...component,
+          value: Number(report[component.key] || 0)
+        }))
+        .sort((a, b) => b.value - a.value);
+    }
+
+    function confidenceFor(report) {
+      const ranked = rankedValues(report);
+      const main = ranked[0].value;
+      const second = ranked[1].value;
+      const gap = main - second;
+
+      if (main < 0.4 || gap < 0.15) {
+        return { label: "建议复核", className: "review", reason: "主要成分与次要成分接近或主成分不够突出" };
+      }
+      if (main >= 0.6) {
+        return { label: "高可信", className: "high", reason: "主成分相对贡献较高且区分明显" };
+      }
+      return { label: "中等可信", className: "medium", reason: "主成分较明确,但仍建议结合医生报告" };
+    }
+
+    function mixTypeFor(ranked) {
+      const main = ranked[0].value;
+      const second = ranked[1].value;
+      if (main >= 0.6 && second < 0.2) return "单一倾向";
+      return "混合倾向";
+    }
+
+    function percent(value) {
+      return `${Math.round(value * 1000) / 10}%`;
+    }
+
+    function showReport(sampleId) {
+      const id = normalizeId(sampleId);
+      const reportCard = document.getElementById("reportCard");
+      const specialCard = document.getElementById("specialCard");
+      const emptyBox = document.getElementById("emptyBox");
+
+      emptyBox.style.display = "none";
+      specialCard.style.display = "none";
+      reportCard.style.display = "none";
+
+      if (SPECIAL_SAMPLES.has(id)) {
+        specialCard.style.display = "block";
+        document.getElementById("sampleInput").value = id;
+        return;
+      }
+
+      const report = REPORTS[id];
+      if (!report) {
+        emptyBox.textContent = id ? `未找到 ${id} 的报告。请检查样品编号是否输入正确。` : "请输入样品编号。";
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      const ranked = rankedValues(report);
+      const main = ranked[0];
+      const second = ranked[1];
+      const confidence = confidenceFor(report);
+      const mixType = mixTypeFor(ranked);
+
+      document.getElementById("sampleInput").value = id;
+      document.getElementById("reportMeta").innerHTML = `报告编号: <strong>${id}</strong><br>检测时间: 演示数据`;
+      document.getElementById("confidenceBadge").textContent = confidence.label;
+      document.getElementById("confidenceBadge").className = `confidence ${confidence.className}`;
+      document.getElementById("mainTitle").textContent = `${main.name}为主`;
+      document.getElementById("resultSub").textContent = `您的样品疑似以${main.name}成分为主。该判断基于五成分相对贡献,不等同于正式医学结论。`;
+      document.getElementById("mixType").textContent = mixType;
+      document.getElementById("scienceSummary").textContent = `${SCIENCE[main.key].title}: ${SCIENCE[main.key].text} 本样品次要参考成分为${second.name}。${confidence.reason}。`;
+
+      const bar = document.getElementById("compositionBar");
+      bar.innerHTML = "";
+      COMPONENTS.forEach((component) => {
+        const width = Math.max(0, report[component.key] || 0) * 100;
+        const segment = document.createElement("div");
+        segment.className = "segment";
+        segment.style.width = `${width}%`;
+        segment.style.background = component.color;
+        segment.title = `${component.name} ${percent(report[component.key] || 0)}`;
+        bar.appendChild(segment);
+      });
+
+      const legend = document.getElementById("legend");
+      legend.innerHTML = "";
+      COMPONENTS.forEach((component) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${component.color}"></span><span>${component.name} ${percent(report[component.key] || 0)}</span>`;
+        legend.appendChild(item);
+      });
+
+      const detail = document.getElementById("detailTable");
+      detail.innerHTML = "";
+      ranked.forEach((component) => {
+        const row = document.createElement("div");
+        row.className = "detail-row";
+        row.innerHTML = `<span>${component.key} ${component.name}</span><strong>${component.value.toFixed(6)}</strong>`;
+        detail.appendChild(row);
+      });
+
+      reportCard.style.display = "block";
+      reportCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function findMixedExample() {
+      const candidates = Object.entries(REPORTS)
+        .map(([id, report]) => {
+          const ranked = rankedValues(report);
+          return {
+            id,
+            main: ranked[0].value,
+            second: ranked[1].value,
+            gap: ranked[0].value - ranked[1].value
+          };
+        })
+        .filter((item) => item.main < 0.55 && item.second > 0.2)
+        .sort((a, b) => a.gap - b.gap);
+      return candidates[0]?.id || "S34";
+    }
+
+    function setupQuickButtons() {
+      const mixed = findMixedExample();
+      const buttons = [
+        { id: "S48", label: "DCP示例" },
+        { id: "S52", label: "尿酸示例" },
+        { id: mixed, label: "混合示例" }
+      ];
+      const box = document.getElementById("quickButtons");
+      box.innerHTML = "";
+      buttons.forEach((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chip";
+        button.textContent = `${item.label} ${item.id}`;
+        button.addEventListener("click", () => showReport(item.id));
+        box.appendChild(button);
+      });
+    }
+
+    function setupScience() {
+      const grid = document.getElementById("scienceGrid");
+      grid.innerHTML = "";
+      COMPONENTS.forEach((component) => {
+        const item = document.createElement("article");
+        item.className = "science-item";
+        item.innerHTML = `<strong>${component.name}</strong><p>${SCIENCE[component.key].text}</p>`;
+        grid.appendChild(item);
+      });
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      showReport(document.getElementById("sampleInput").value);
+    });
+
+    document.getElementById("sampleInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        showReport(event.currentTarget.value);
+      }
+    });
+
+    setupQuickButtons();
+    setupScience();
+    showReport("S52");
+  </script>
+</body>
+</html>
